@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pricelist Elvos (PDF)</title><link rel="icon" href="/favicon.png">
+<link rel="preload" href="/font/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url(/font/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@page{size:A4;margin:0}
+:root{--navy:#13294f;--acc:#e5482b;--mut:#5b6472;--line:#dfe3e8}
+*{box-sizing:border-box}body{margin:0;background:#e9ecef;font:10.5pt/1.45 Archivo,"Helvetica Neue",Arial,sans-serif;color:#14181f;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3,p{margin:0}
+.alat{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font:15px/1.4 Archivo,Arial,sans-serif}
+.alat b{margin-inline-end:auto}#pil{display:flex;flex-wrap:wrap;gap:6px 14px}.alat label{display:flex;gap:6px;align-items:center}
+.alat button{font:inherit;font-weight:700;min-height:42px;padding:0 18px;border-radius:999px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+.alat .k{font-size:13px;color:#c7d2e6;flex-basis:100%}
+.hal{width:210mm;height:297mm;margin:16px auto;background:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 20px #0002;break-after:page}
+.atas{flex:none;background:var(--navy);color:#fff;padding:13mm 14mm 9mm;position:relative;overflow:hidden}
+.atas::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 9mm,#ffffff0a 9mm 18mm);mask:linear-gradient(90deg,transparent 40%,#000)}
+.logo{display:block;background:#fff;-webkit-mask:url(/logo-elvos.png) left center/contain no-repeat;mask:url(/logo-elvos.png) left center/contain no-repeat;width:30mm;height:15mm}
+.atas .r{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1}
+.atas small{font-size:8.5pt;letter-spacing:.14em;text-transform:uppercase;color:#9fb4d9;font-weight:700}
+.atas h1{font-size:40pt;line-height:.9;font-weight:800;font-stretch:72%;text-transform:uppercase;margin-top:7mm;position:relative;z-index:1}
+.atas h1 em{font-style:normal;color:var(--acc)}
+.isi{padding:8mm 14mm;flex:1;display:flex;flex-direction:column;gap:6mm}
+h2{font-size:9pt;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:800;margin-bottom:2.5mm}
+table{width:100%;border-collapse:collapse}
+th,td{padding:2.6mm 2.4mm;border-bottom:.3mm solid var(--line);text-align:left;vertical-align:top}
+thead th{font-size:8pt;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);border-bottom:.6mm solid var(--navy)}
+td.h{font-size:15pt;font-weight:800;font-stretch:80%;white-space:nowrap}td.h.k{font-size:9.5pt;font-weight:600;color:var(--mut);font-stretch:100%}
+td.p b{display:block;font-size:11.5pt}td.p span{color:var(--mut);font-size:8.5pt}
+.fitur{display:grid;gap:3mm}.fitur div{border:.3mm solid var(--line);border-radius:2.5mm;padding:3mm 3.5mm}.fitur b{font-size:8pt;letter-spacing:.12em;text-transform:uppercase;color:var(--navy)}
+.fitur ul{margin:1.5mm 0 0;padding-left:4mm;font-size:9pt}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.tb{display:grid;gap:1.6mm}.tb div{display:flex;justify-content:space-between;gap:4mm;border-bottom:.3mm dashed var(--line);padding-bottom:1.6mm}.tb b{white-space:nowrap}
+ul.ket{margin:0;padding-left:4.5mm;display:grid;gap:1.2mm;font-size:9.5pt}
+.kaki{flex:none;background:#0c1c38;color:#d5deee;padding:5mm 14mm;font-size:8.5pt;display:flex;justify-content:space-between;gap:6mm}
+.kaki b{color:#fff}
+.kat{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+.kat div{border:.3mm solid var(--line);border-radius:2.5mm;overflow:hidden}.kat img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#e6e8e8}
+.kat p{padding:2mm 3mm;font-size:8.5pt}.kat p b{color:var(--acc);margin-inline-end:2mm}
+@media print{body{background:none}.alat{display:none}.hal{margin:0;box-shadow:none}}
+</style></head><body>
+<div class="alat"><b>Pricelist Elvos — siap disimpan sebagai PDF</b><span id="pil"></span><label><input type="checkbox" id="pKat" checked> Katalog</label><button id="go">Simpan PDF</button><span class="k">Di jendela cetak, pilih tujuan "Simpan sebagai PDF", ukuran A4, margin "Tidak ada", lalu aktifkan "Grafis latar belakang".</span></div>
+<div id="hal"></div>
+<script>
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+let D,KAT=[];
+function kaki(){const k=D.kontak;return `<div class="kaki"><div><b>Elvos Official</b> · ${esc(k.alamat)}</div><div style="text-align:right;white-space:nowrap">${k.waTampil?`WA <b>${esc(k.waTampil)}</b><br>`:''}${k.ig?`IG @${esc(k.ig)}`:''}</div></div>`}
+function atas(judul,sub){const t=D.diperbarui?new Date(D.diperbarui).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'';return `<div class="atas"><div class="r"><span class="logo"></span><small>Pricelist ${new Date().getFullYear()}${t?' · per '+t:''}</small></div><h1>${judul}<br><em>${sub}</em></h1></div>`}
+function halaman(o){
+  const sr=D.series, info=[D.minOrder&&`Minimal order ${D.minOrder} pcs`,D.dp&&`DP ${D.dp}`,...D.grosir.map(g=>`Mulai ${g.min} pcs hemat ${rp(g.potong)}/pcs`)].filter(Boolean);
+  return `<section class="hal">${atas(esc(o.nama),'Custom jersey')}<div class="isi">
+  <div><h2>Harga per pcs</h2><table><thead><tr><th style="width:34%">Paket</th>${sr.map(s=>`<th>${esc(s.nama)}</th>`).join('')}</tr></thead><tbody>${o.paket.map(p=>`<tr><td class="p"><b>${esc(p.nama)}</b><span>${esc(p.ket)}</span></td>${sr.map(s=>{const h=D.harga[`${o.id}.${p.id}.${s.id}`];return h?`<td class="h">${rp(h)}</td>`:'<td class="h k">Hubungi kami</td>'}).join('')}</tr>`).join('')}</tbody></table></div>
+  ${sr.some(s=>s.isi.length||s.ket)?`<div><h2>Isi tiap series</h2><div class="fitur" style="grid-template-columns:repeat(${sr.length},1fr)">${sr.map(s=>`<div><b>${esc(s.nama)}</b>${s.ket?`<p style="font-size:9pt;color:var(--mut);margin-top:1mm">${esc(s.ket)}</p>`:''}${s.isi.length?`<ul>${s.isi.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`).join('')}</div></div>`:''}
+  <div class="dua"><div><h2>Biaya tambahan per pcs</h2><div class="tb">${D.tambahan.map(t=>`<div><span>${esc(t.nama)}</span><b>+${rp(t.biaya)}</b></div>`).join('')}</div>${info.length?`<p style="margin-top:3mm;font-weight:700">${info.map(esc).join(' · ')}</p>`:''}</div>
+  <div><h2>Ketentuan</h2><ul class="ket">${D.ketentuan.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+  <div><h2>Cara order</h2><div class="tb">${D.alur.map((a,i)=>`<div><span><b>${String(i+1).padStart(2,'0')} ${esc(a[0])}</b> — ${esc(a[1])}</span></div>`).join('')}</div></div>
+  </div>${kaki()}</section>`;
+}
+function hKatalog(L){let out='';for(let i=0;i<L.length;i+=12){out+=`<section class="hal">${atas('Katalog','chassis')}<div class="isi"><div class="kat">${L.slice(i,i+12).map(k=>`<div><img src="/k/${esc(k.id)}" alt=""><p><b>${esc(k.kode)}</b>${esc(k.nama)}<br><span style="color:var(--mut)">${esc([k.model,k.jenisNama].filter(Boolean).join(' · '))}</span></p></div>`).join('')}</div></div>${kaki()}</section>`}return out}
+function gambar(){
+  const pilih=[...document.querySelectorAll('#pil input:checked')].map(i=>i.value);
+  $('hal').innerHTML=D.olahraga.filter(o=>pilih.includes(o.id)).map(halaman).join('')+($('pKat').checked?hKatalog(KAT):'');
+}
+(async()=>{
+  D=(await (await fetch('/api/data')).json()).data; D.olahraga=D.olahraga.filter(x=>x.aktif!==false);
+  try{KAT=(await (await fetch('/api/katalog?v='+encodeURIComponent(D.diperbarui||''))).json()).dokumen||[]}catch{}
+  $('pKat').parentElement.hidden=!KAT.length; if(!KAT.length)$('pKat').checked=false;
+  $('pil').innerHTML=D.olahraga.map(o=>`<label><input type="checkbox" value="${esc(o.id)}" checked> ${esc(o.pendek||o.nama)}</label>`).join(' ');
+  document.querySelector('.alat').addEventListener('change',gambar); gambar();
+  $('go').onclick=async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));window.print()};
+})();
+</script>
+</body></html>
