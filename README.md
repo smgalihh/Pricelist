@@ -16,7 +16,8 @@ Pricelist custom jersey Elvos untuk customer (publik, hanya baca) dengan halaman
 - Worker `elvos-chassis-studio` harus sudah di-deploy dengan entrypoint `Publik` sebelum pricelist di-deploy.
 
 ## Cloudflare
-- Nama Worker: `elvos-pricelist` (sama dengan `name` di `wrangler.jsonc`). Deploy command: `npx wrangler deploy`, tanpa build command.
+- Nama Worker: `elvos-pricelist` (sama dengan `name` di `wrangler.jsonc`). Deploy command: `npx wrangler deploy`, tanpa build command. Jangan ganti nama ini: data pricelist dan portofolio tersimpan di Worker ini.
+- Alamat publik: https://pricelist.elvosofficial.workers.dev, dilayani Worker kecil `pricelist` di folder `alamat/` (import repo ini sekali lagi dengan Root directory `alamat`). Worker itu hanya meneruskan semua kunjungan ke `elvos-pricelist` lewat service binding. Alamat workers.dev milik `elvos-pricelist` sendiri dimatikan (`workers_dev: false`).
 - Kata sandi admin: Settings > Variables and Secrets > Add, tipe **Secret**, nama `SANDI`, minimal 10 karakter. Halaman customer tetap jalan walau sandi belum diisi; hanya admin yang terkunci.
 - Jangan menulis sandi di repo atau di chat. `.dev.vars` hanya untuk uji lokal dan tidak ikut commit.
 - Jangan menghapus baris `migrations` atau mengganti nama kelas `Data`: isi pricelist dan portofolio bisa hilang.
@@ -28,5 +29,5 @@ Pricelist custom jersey Elvos untuk customer (publik, hanya baca) dengan halaman
 
 ## Menjalankan tes
 1. Repo chassis di `../elvos-chassis-studio`. Isi `.dev.vars` di kedua repo: `SANDI=uji-lokal-saja-123`. Hapus `.wrangler` di keduanya supaya data uji kosong.
-2. `setsid npx wrangler dev -c wrangler.jsonc -c ../elvos-chassis-studio/wrangler.jsonc --port 8798 --ip 127.0.0.1 >/tmp/pl.log 2>&1 </dev/null &`
+2. `setsid npx wrangler dev -c alamat/wrangler.jsonc -c wrangler.jsonc -c ../elvos-chassis-studio/wrangler.jsonc --port 8798 --ip 127.0.0.1 >/tmp/pl.log 2>&1 </dev/null &`
 3. `python3 uji/uji.py` harus berakhir `SEMUA LOLOS` (butuh `playwright`, `Pillow`, dan Google Chrome). Setelah selesai matikan wrangler.

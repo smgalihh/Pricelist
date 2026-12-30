@@ -1,0 +1,11 @@
+{
+  // Alamat publik pricelist.elvosofficial.workers.dev.
+  // Worker kecil ini hanya meneruskan semua kunjungan ke Worker "elvos-pricelist" lewat service binding.
+  // Data, login, dan sandi tetap di Worker "elvos-pricelist"; tidak ada yang dipindah.
+  // Di Cloudflare: import repo ini sebagai Worker bernama "pricelist" dengan Root directory "alamat".
+  "name": "pricelist",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  "services": [{ "binding": "APP", "service": "elvos-pricelist" }],
+  "preview_urls": false
+}
