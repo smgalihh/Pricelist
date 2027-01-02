@@ -1,5 +1,5 @@
 // Elvos Pricelist: halaman harga untuk customer (publik, hanya baca) + halaman admin (kata sandi).
-// Data disimpan di Durable Object (SQLite). Katalog chassis dibaca dari Worker elvos-chassis-studio lewat sambungan internal.
+// Data disimpan di Durable Object (SQLite). Katalog chassis dibaca dari Worker chassis lewat sambungan internal.
 import { DurableObject } from 'cloudflare:workers';
 import awal from './awal.js';
 import adminHtml from './admin.html';
@@ -113,7 +113,7 @@ export default {
 
     /* ----- admin ----- */
     const adminArea = p === '/admin' || p === '/admin/' || p.startsWith('/api/admin/') || p === '/masuk' || p === '/keluar';
-    if (adminArea && sandi.length < MIN_SANDI) return beri(`<!DOCTYPE html><meta charset="utf-8"><p style="font:16px Arial;padding:24px">Halaman admin masih terkunci karena kata sandinya belum dipasang. Di Cloudflare, buka Worker <b>elvos-pricelist</b>, lalu Settings, Variables and Secrets, Add. Pilih tipe <b>Secret</b>, nama <b>SANDI</b>, isi minimal ${MIN_SANDI} karakter.</p>`, 503, 'text/html; charset=utf-8');
+    if (adminArea && sandi.length < MIN_SANDI) return beri(`<!DOCTYPE html><meta charset="utf-8"><p style="font:16px Arial;padding:24px">Halaman admin masih terkunci karena kata sandinya belum dipasang. Di Cloudflare, buka Worker <b>pricelist</b>, lalu Settings, Variables and Secrets, Add. Pilih tipe <b>Secret</b>, nama <b>SANDI</b>, isi minimal ${MIN_SANDI} karakter.</p>`, 503, 'text/html; charset=utf-8');
     if (p === '/masuk' && req.method === 'POST') {
       const asal = req.headers.get('cf-connecting-ip') || '-'; if (!(await db.bolehCoba(asal))) return halamanMasuk('Terlalu banyak percobaan. Coba lagi 15 menit lagi.', 429);
       const isi = String((await req.formData()).get('sandi') || '');

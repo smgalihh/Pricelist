@@ -1,5 +1,5 @@
 {
-  "name": "elvos-pricelist",
+  "name": "pricelist",
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   // run_worker_first: halaman admin diperiksa login sebelum file dikirim
@@ -7,6 +7,6 @@
   "durable_objects": { "bindings": [{ "name": "DATA", "class_name": "Data" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Data"] }],
   // katalog dibaca langsung dari Worker Chassis Studio lewat sambungan internal (tidak lewat internet, tanpa sandi chassis)
-  "services": [{ "binding": "CHASSIS", "service": "elvos-chassis-studio", "entrypoint": "Publik" }],
+  "services": [{ "binding": "CHASSIS", "service": "chassis", "entrypoint": "Publik" }],
   "preview_urls": false
 }
