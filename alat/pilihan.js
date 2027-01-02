@@ -8,13 +8,15 @@ const KET = {
   std: 'Jahitan lengan di ujung bahu', rg1: 'Lengan menyambung ke leher, garis punggung melengkung di bawah kerah', rg2: 'Lengan menyambung ke leher, garis punggung berakhir di kerah',
   rg3: 'Lengan menyambung ke leher, garis punggung melengkung ganda', tl: 'Tanpa lengan, bahu lebar', bsk: 'Tanpa lengan, lubang lengan lebih dalam', sgl: 'Bahu sempit, ringan untuk lari'
 };
-const gambar = (m, jenis, kerah, blok) => {
+const gambar = (m, jenis, kerah, blok, bayang = 1) => {
   const D = C.lengkap({ model: m, jenis, arah: { t: 'simetris' }, bahu: { t: C.MODEL[m].D.arm ? 'normal' : 'raglan' }, sisi: { t: 'normal' }, hem: { t: 'rata' }, manset: { t: 'lipat', n: 0 }, kerah: { t: kerah, d: 0, n: 0 }, blok: { t: blok, ker: 2 } });
-  let s = C.svg(D, W, { R: C.bangun(D), berdamping: 1, bayang: 1, jahit: 1 });
+  let s = C.svg(D, W, { R: C.bangun(D), berdamping: 1, bayang, jahit: 1 });
   if (/NaN|undefined|Infinity/.test(s)) throw new Error('gambar rusak: ' + m + ' ' + kerah);
   // punggung disamakan dengan depan supaya garis lengan terlihat; logo tidak perlu di gambar contoh
   return s.replace(/(<path id="B1_belakang" fill=")[^"]+/, '$1' + W[0]).replace(/<g id="LOGO">[\s\S]*?<\/g>/, '');
 };
+// kerah digambar garis saja (permintaan owner 2 Jan 2027): semua bidang putih, garis navy tebal
+const garis = s => s.replace(/fill="#[0-9a-f]{3,6}"/gi, 'fill="#ffffff"').replace(/stroke="#[0-9a-f]{3,6}"/gi, `stroke="${W[1]}"`).replace(/stroke-width="\d+"/g, 'stroke-width="58"');
 fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
 const jenisDari = (k, v) => Object.keys(C.JENIS).find(j => C.JENIS[j][k].includes(v));
 const model = Object.keys(C.MODEL).map(m => {
@@ -22,7 +24,7 @@ const model = Object.keys(C.MODEL).map(m => {
   return { id: 'm-' + m, nama: C.MODEL[m].nama, ket: KET[m] || '' };
 });
 const kerah = Object.entries(C.BAGIAN.kerah.opsi).map(([k, nama]) => {
-  const j = jenisDari('kerah', k), dalam = ['scoop', 'vdalam'].includes(k), s = gambar(dalam ? 'bsk' : 'std', j, k, 'a');
+  const j = jenisDari('kerah', k), dalam = ['scoop', 'vdalam'].includes(k), s = garis(gambar(dalam ? 'bsk' : 'std', j, k, 'a', 0));
   fs.writeFileSync(`${OUT}/k-${k}.svg`, s.replace(/viewBox="[^"]+"/, 'viewBox="2250 980 6142 4300"').replace(/<g id="(PANEL_BELAKANG|JAHITAN)">[\s\S]*?\n(?=<g id=|<\/svg>)/g, ''));
   return { id: 'k-' + k, nama };
 });
