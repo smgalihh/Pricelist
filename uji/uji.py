@@ -74,9 +74,10 @@ with sync_playwright() as p:
     cek('harga 149.000 tampil', 'Rp149.000' in pg.inner_text('#paket'))
     cek('HTML jahat tampil sebagai teks', '<img src=x onerror=alert(1)>' in pg.inner_text('#paket'))
     pg.screenshot(path='/tmp/pl_1.png', full_page=False)
-    pg.wait_for_selector('#gKerah .ck'); cek('potongan & kerah futsal', pg.locator('#gModel .ck').count() == 4 and pg.locator('#gKerah .ck').count() == 11)
+    pg.wait_for_selector('#gKerah .ck'); cek('potongan & kerah futsal', pg.locator('#gModel .ck').count() == 4 and pg.locator('#gBaru .ck').count() == 22 and pg.locator('#gKerah .ck').count() == 21)
+    pg.click('[data-l=gBaru]'); cek('tombol lihat semua kerah', pg.locator('#gBaru .ck:visible').count() == 22)
     pg.select_option('#cPot', label='Raglan 1'); pg.select_option('#cKer', label='Polo'); cek('potongan & kerah ikut ke WhatsApp', 'Raglan%201' in pg.get_attribute('#nota a', 'href') and 'Kerah%3A%20Polo' in pg.get_attribute('#nota a', 'href'))
-    pg.click('.tab[data-o=basket]'); cek('basket: 1 potongan, 4 kerah', pg.locator('#gModel .ck').count() == 1 and pg.locator('#gKerah .ck').count() == 4); pg.click('.tab[data-o=futsal]')
+    pg.click('.tab[data-o=basket]'); cek('basket: 1 potongan, 4 kerah', pg.locator('#gModel .ck').count() == 1 and pg.locator('#gKerah .ck').count() == 4 and pg.locator('#gBaru .ck').count() == 0); pg.click('.tab[data-o=futsal]')
     pg.click('.pilih >> nth=0'); pg.fill('#cQty input[data-u=std]', '20'); pg.fill('#cQty input[data-u=u2]', '4'); pg.fill('#cLengan', '6'); pg.wait_for_timeout(200)
     t = pg.inner_text('#nota'); exp = 24 * 149000 + 4 * 10000 + 6 * 10000 - 24 * 5000
     cek(f'kalkulator total benar ({exp})', ('Rp' + f'{exp:,}'.replace(',', '.')) in t)

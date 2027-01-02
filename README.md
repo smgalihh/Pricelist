@@ -17,6 +17,7 @@ Pricelist custom jersey Elvos untuk customer (publik, hanya baca) dengan halaman
 
 ## Potongan dasar & kerah
 - `public/pilihan.json` dan `public/pilihan/*.svg` dibuat `node alat/pilihan.js` dari mesin Chassis Studio (`MODEL`, kerah, dan kecocokan per olahraga di `JENIS`). Jangan diedit manual; jalankan lagi skripnya kalau model atau kerah di chassis berubah.
+- Kerah dengan `baru: true` berasal dari `REF` (acuan 26/27) di chassis dan tampil di kelompok sendiri. Gambarnya dari `gambarKerah()` (depan + belakang), dijadikan outline.
 - Customer hanya melihat pilihan yang cocok untuk olahraga terpilih. Admin menyembunyikan model lewat tab Katalog & kerah (`sembunyi`, id `m-…` dan `k-…`; dikirim ke publik sebagai `tutupPilihan`).
 
 ## Cloudflare

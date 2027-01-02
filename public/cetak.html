@@ -39,7 +39,7 @@ ul.ket{margin:0;padding-left:4.5mm;display:grid;gap:1.2mm;font-size:9.5pt}
 .kat div{border:.3mm solid var(--line);border-radius:2.5mm;overflow:hidden}.kat img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#e6e8e8}
 .kat p{padding:2mm 3mm;font-size:8.5pt}.kat p b{color:var(--acc);margin-inline-end:2mm}
 .pl{display:grid;gap:3mm}.pl div{border:.3mm solid var(--line);border-radius:2.5mm;overflow:hidden}.pl img{display:block;width:100%;background:#e6e8e8}.pl p{padding:1.6mm 2.2mm;font-size:7.5pt;line-height:1.3;color:var(--mut)}.pl b{display:block;font-size:9pt;color:#14181f}
-.pl.m{grid-template-columns:repeat(4,1fr)}.pl.m img{aspect-ratio:2/1;object-fit:contain;padding:1.5mm}.pl.k{grid-template-columns:repeat(7,1fr);gap:2.5mm}.pl.k b{font-size:8pt;line-height:1.2}.pl.k img{background:#fff;border-bottom:.3mm solid var(--line);aspect-ratio:10/7;object-fit:cover}
+.pl.m{grid-template-columns:repeat(4,1fr)}.pl.m img{aspect-ratio:2.4/1;object-fit:contain;padding:1.5mm}.pl.k{grid-template-columns:repeat(8,1fr);gap:2mm}.pl.k p{padding:1.2mm 1.6mm}.pl.k b{font-size:7pt;line-height:1.2}.pl.k.l{grid-template-columns:repeat(6,1fr);gap:3mm}.pl.k.l b{font-size:8.5pt}.pl.k img{background:#fff;border-bottom:.3mm solid var(--line);aspect-ratio:67/63.5;object-fit:cover}
 @media print{body{background:none}.alat{display:none}.hal{margin:0;box-shadow:none}}
 </style></head><body>
 <div class="alat"><b>Pricelist Elvos — siap disimpan sebagai PDF</b><span id="pil"></span><label><input type="checkbox" id="pPil" checked> Potongan & kerah</label><label><input type="checkbox" id="pKat" checked> Katalog</label><button id="go">Simpan PDF</button><span class="k">Di jendela cetak, pilih tujuan "Simpan sebagai PDF", ukuran A4, margin "Tidak ada", lalu aktifkan "Grafis latar belakang".</span></div>
@@ -60,8 +60,9 @@ function halaman(o){
   </div>${kaki()}</section>`;
 }
 function hPilihan(){
-  const t=D.tutupPilihan||[],kartu=x=>`<div><img src="/pilihan/${esc(x.id)}.svg" alt=""><p><b>${esc(x.nama)}</b>${esc(x.ket||'')}</p></div>`,m=PL.model.filter(x=>!t.includes(x.id)),k=PL.kerah.filter(x=>!t.includes(x.id));
-  return m.length||k.length?`<section class="hal">${atas('Potongan','& kerah')}<div class="isi">${m.length?`<div><h2>Potongan dasar</h2><div class="pl m">${m.map(kartu).join('')}</div></div>`:''}${k.length?`<div><h2>Pilihan kerah</h2><div class="pl k">${k.map(kartu).join('')}</div></div>`:''}<p style="font-size:8.5pt;color:var(--mut)">Warna di gambar hanya contoh. Pilihan menyesuaikan olahraga. Kerah yang termasuk mengikuti series; model lain dikonfirmasi saat konsultasi.</p></div>${kaki()}</section>`:'';
+  const t=D.tutupPilihan||[],tampil=L=>L.filter(x=>!t.includes(x.id)),kartu=x=>`<div><img src="/pilihan/${esc(x.id)}.svg" alt=""><p><b>${esc(x.nama)}</b>${esc(x.ket||'')}</p></div>`,m=tampil(PL.model),b=tampil(PL.kerah.filter(x=>x.baru)),k=tampil(PL.kerah.filter(x=>!x.baru));
+  const blok=(j,c,L)=>L.length?`<div><h2>${j}</h2><div class="pl ${c}">${L.map(kartu).join('')}</div></div>`:'',ket='<p style="font-size:8.5pt;color:var(--mut)">Gambar kerah: atas tampak depan, bawah tampak belakang. Warna di gambar hanya contoh dan pilihan menyesuaikan olahraga. Kerah yang termasuk mengikuti series; model lain dikonfirmasi saat konsultasi.</p>';
+  return (m.length||b.length?`<section class="hal">${atas('Potongan','& kerah')}<div class="isi">${blok('Potongan dasar','m',m)}${blok('Kerah model 26/27','k',b)}${ket}</div>${kaki()}</section>`:'')+(k.length?`<section class="hal">${atas('Pilihan','kerah')}<div class="isi">${blok('Pilihan kerah lainnya','k l',k)}${ket}</div>${kaki()}</section>`:'');
 }
 function hKatalog(L){let out='';for(let i=0;i<L.length;i+=12){out+=`<section class="hal">${atas('Katalog','chassis')}<div class="isi"><div class="kat">${L.slice(i,i+12).map(k=>`<div><img src="/k/${esc(k.id)}" alt=""><p><b>${esc(k.kode)}</b>${esc(k.nama)}<br><span style="color:var(--mut)">${esc([k.model,k.jenisNama].filter(Boolean).join(' · '))}</span></p></div>`).join('')}</div></div>${kaki()}</section>`}return out}
 function gambar(){

@@ -38,60 +38,234 @@
  ],
  "kerah": [
   {
+   "id": "k-a1",
+   "nama": "A1 V dasar rata",
+   "baru": true
+  },
+  {
+   "id": "k-a2",
+   "nama": "A2 V silang samping",
+   "baru": true
+  },
+  {
+   "id": "k-a3",
+   "nama": "A3 Bulat, belakang turun",
+   "baru": true
+  },
+  {
+   "id": "k-a4",
+   "nama": "A4 V bersudut, belakang turun",
+   "baru": true
+  },
+  {
+   "id": "k-a5",
+   "nama": "A5 Bulat luar, V dalam",
+   "baru": true
+  },
+  {
+   "id": "k-a6",
+   "nama": "A6 Polo sisipan kotak",
+   "baru": true
+  },
+  {
+   "id": "k-a7",
+   "nama": "A7 Bulat silang",
+   "baru": true
+  },
+  {
+   "id": "k-a8",
+   "nama": "A8 Polo V silang",
+   "baru": true
+  },
+  {
+   "id": "k-a9",
+   "nama": "A9 Bulat",
+   "baru": true
+  },
+  {
+   "id": "k-a10",
+   "nama": "A10 Polo plaket kancing",
+   "baru": true
+  },
+  {
+   "id": "k-a11",
+   "nama": "A11 V sambung tengah",
+   "baru": true
+  },
+  {
+   "id": "k-a12",
+   "nama": "A12 Kerah samping dan belahan",
+   "baru": true
+  },
+  {
+   "id": "k-n1",
+   "nama": "N1 Lebar bersudut",
+   "baru": true
+  },
+  {
+   "id": "k-n2",
+   "nama": "N2 Bilah samping",
+   "baru": true
+  },
+  {
+   "id": "k-n3",
+   "nama": "N3 Bulat ujung V",
+   "baru": true
+  },
+  {
+   "id": "k-n4",
+   "nama": "N4 Polo tab kancing",
+   "baru": true
+  },
+  {
+   "id": "k-n5",
+   "nama": "N5 V dasar lebar",
+   "baru": true
+  },
+  {
+   "id": "k-n6",
+   "nama": "N6 V silang bersudut",
+   "baru": true
+  },
+  {
+   "id": "k-p1",
+   "nama": "P1 Bulat, sisipan belakang",
+   "baru": true
+  },
+  {
+   "id": "k-p2",
+   "nama": "P2 Bulat silang, sisipan belakang",
+   "baru": true
+  },
+  {
+   "id": "k-p3",
+   "nama": "P3 Tegak tab kancing",
+   "baru": true
+  },
+  {
+   "id": "k-p4",
+   "nama": "P4 V bertakik, sisipan belakang",
+   "baru": true
+  },
+  {
    "id": "k-bulat",
-   "nama": "Bulat rib"
+   "nama": "Bulat rib",
+   "baru": false
   },
   {
    "id": "k-kecil",
-   "nama": "Bulat kecil"
+   "nama": "Bulat kecil",
+   "baru": false
   },
   {
    "id": "k-vsilang",
-   "nama": "V silang"
+   "nama": "V silang",
+   "baru": false
   },
   {
    "id": "k-vgeser",
-   "nama": "V silang geser"
+   "nama": "V silang geser",
+   "baru": false
   },
   {
    "id": "k-visi",
-   "nama": "Bulat dengan ujung V"
+   "nama": "Bulat dengan ujung V",
+   "baru": false
   },
   {
    "id": "k-vcelah",
-   "nama": "V dengan celah"
+   "nama": "V dengan celah",
+   "baru": false
   },
   {
    "id": "k-tegak",
-   "nama": "Tegak rendah"
+   "nama": "Tegak rendah",
+   "baru": false
   },
   {
    "id": "k-scoop",
-   "nama": "Bulat dalam"
+   "nama": "Bulat dalam",
+   "baru": false
   },
   {
    "id": "k-vdalam",
-   "nama": "V dalam"
+   "nama": "V dalam",
+   "baru": false
   },
   {
    "id": "k-polo",
-   "nama": "Polo"
+   "nama": "Polo",
+   "baru": false
   },
   {
    "id": "k-vsisip",
-   "nama": "V dengan sisipan"
+   "nama": "V dengan sisipan",
+   "baru": false
   },
   {
    "id": "k-sudut",
-   "nama": "Bulat bersudut"
+   "nama": "Bulat bersudut",
+   "baru": false
   },
   {
    "id": "k-henley",
-   "nama": "Bulat berkancing"
+   "nama": "Bulat berkancing",
+   "baru": false
   },
   {
    "id": "k-zip",
-   "nama": "Tegak ritsleting"
+   "nama": "Tegak ritsleting",
+   "baru": false
+  },
+  {
+   "id": "k-bsilang",
+   "nama": "Bulat silang",
+   "baru": false
+  },
+  {
+   "id": "k-lidah",
+   "nama": "Bulat berujung lancip",
+   "baru": false
+  },
+  {
+   "id": "k-bulatv",
+   "nama": "Bulat luar, V dalam",
+   "baru": false
+  },
+  {
+   "id": "k-vdatar",
+   "nama": "V dasar datar",
+   "baru": false
+  },
+  {
+   "id": "k-vsudut",
+   "nama": "V bersudut",
+   "baru": false
+  },
+  {
+   "id": "k-vtakik",
+   "nama": "V ujung bertingkat",
+   "baru": false
+  },
+  {
+   "id": "k-samping",
+   "nama": "Rib samping meruncing",
+   "baru": false
+  },
+  {
+   "id": "k-tab",
+   "nama": "Bulat dengan tab kancing",
+   "baru": false
+  },
+  {
+   "id": "k-tetes",
+   "nama": "Bulat belahan tetes",
+   "baru": false
+  },
+  {
+   "id": "k-polov",
+   "nama": "Polo dengan sisipan V",
+   "baru": false
   }
  ],
  "olahraga": {
@@ -103,6 +277,28 @@
     "m-rg3"
    ],
    "kerah": [
+    "k-a1",
+    "k-a2",
+    "k-a3",
+    "k-a4",
+    "k-a5",
+    "k-a6",
+    "k-a7",
+    "k-a8",
+    "k-a9",
+    "k-a10",
+    "k-a11",
+    "k-a12",
+    "k-n1",
+    "k-n2",
+    "k-n3",
+    "k-n4",
+    "k-n5",
+    "k-n6",
+    "k-p1",
+    "k-p2",
+    "k-p3",
+    "k-p4",
     "k-bulat",
     "k-kecil",
     "k-vsilang",
@@ -110,10 +306,20 @@
     "k-visi",
     "k-vcelah",
     "k-tegak",
-    "k-vsisip",
     "k-polo",
+    "k-vsisip",
     "k-sudut",
-    "k-henley"
+    "k-henley",
+    "k-bsilang",
+    "k-lidah",
+    "k-bulatv",
+    "k-vdatar",
+    "k-vsudut",
+    "k-vtakik",
+    "k-samping",
+    "k-tab",
+    "k-tetes",
+    "k-polov"
    ]
   },
   "voli": {
@@ -125,15 +331,45 @@
     "m-tl"
    ],
    "kerah": [
+    "k-a1",
+    "k-a2",
+    "k-a3",
+    "k-a4",
+    "k-a5",
+    "k-a6",
+    "k-a7",
+    "k-a8",
+    "k-a9",
+    "k-a10",
+    "k-a11",
+    "k-a12",
+    "k-n1",
+    "k-n2",
+    "k-n3",
+    "k-n4",
+    "k-n5",
+    "k-n6",
+    "k-p1",
+    "k-p2",
+    "k-p3",
+    "k-p4",
     "k-bulat",
     "k-kecil",
     "k-vsilang",
     "k-vgeser",
     "k-visi",
     "k-vcelah",
-    "k-vsisip",
     "k-polo",
-    "k-sudut"
+    "k-vsisip",
+    "k-sudut",
+    "k-bsilang",
+    "k-lidah",
+    "k-bulatv",
+    "k-vdatar",
+    "k-vsudut",
+    "k-vtakik",
+    "k-samping",
+    "k-polov"
    ]
   },
   "basket": {
@@ -141,10 +377,10 @@
     "m-bsk"
    ],
    "kerah": [
-    "k-scoop",
-    "k-vdalam",
     "k-bulat",
-    "k-vsilang"
+    "k-vsilang",
+    "k-scoop",
+    "k-vdalam"
    ]
   },
   "padel": {
@@ -156,13 +392,40 @@
     "m-tl"
    ],
    "kerah": [
+    "k-a1",
+    "k-a2",
+    "k-a3",
+    "k-a4",
+    "k-a5",
+    "k-a6",
+    "k-a7",
+    "k-a8",
+    "k-a9",
+    "k-a10",
+    "k-a11",
+    "k-a12",
+    "k-n1",
+    "k-n2",
+    "k-n3",
+    "k-n4",
+    "k-n5",
+    "k-n6",
+    "k-p1",
+    "k-p2",
+    "k-p3",
+    "k-p4",
+    "k-kecil",
+    "k-vcelah",
+    "k-tegak",
     "k-polo",
     "k-vsisip",
     "k-henley",
     "k-zip",
-    "k-tegak",
-    "k-vcelah",
-    "k-kecil"
+    "k-bsilang",
+    "k-vsudut",
+    "k-tab",
+    "k-tetes",
+    "k-polov"
    ]
   },
   "running": {
@@ -174,12 +437,39 @@
     "m-sgl"
    ],
    "kerah": [
+    "k-a1",
+    "k-a2",
+    "k-a3",
+    "k-a4",
+    "k-a5",
+    "k-a6",
+    "k-a7",
+    "k-a8",
+    "k-a9",
+    "k-a10",
+    "k-a11",
+    "k-a12",
+    "k-n1",
+    "k-n2",
+    "k-n3",
+    "k-n4",
+    "k-n5",
+    "k-n6",
+    "k-p1",
+    "k-p2",
+    "k-p3",
+    "k-p4",
     "k-bulat",
     "k-kecil",
-    "k-scoop",
-    "k-zip",
     "k-visi",
-    "k-sudut"
+    "k-scoop",
+    "k-sudut",
+    "k-zip",
+    "k-bsilang",
+    "k-lidah",
+    "k-bulatv",
+    "k-samping",
+    "k-tetes"
    ]
   }
  }

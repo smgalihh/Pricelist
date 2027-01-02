@@ -16,18 +16,20 @@ const gambar = (m, jenis, kerah, blok, bayang = 1) => {
   return s.replace(/(<path id="B1_belakang" fill=")[^"]+/, '$1' + W[0]).replace(/<g id="LOGO">[\s\S]*?<\/g>/, '');
 };
 // kerah digambar garis saja (permintaan owner 2 Jan 2027): semua bidang putih, garis navy tebal
-const garis = s => s.replace(/fill="#[0-9a-f]{3,6}"/gi, 'fill="#ffffff"').replace(/stroke="#[0-9a-f]{3,6}"/gi, `stroke="${W[1]}"`).replace(/stroke-width="\d+"/g, 'stroke-width="58"');
+const garis = s => s.replace(/fill="#[0-9a-f]{3,6}"/gi, 'fill="#ffffff"').replace(/stroke="#[0-9a-f]{3,6}"/gi, `stroke="${W[1]}"`).replace(/stroke-width="(\d+)"/g, (x, w) => `stroke-width="${w >= 30 ? 58 : 30}"`);
 fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
 const jenisDari = (k, v) => Object.keys(C.JENIS).find(j => C.JENIS[j][k].includes(v));
 const model = Object.keys(C.MODEL).map(m => {
   const j = jenisDari('model', m); fs.writeFileSync(`${OUT}/m-${m}.svg`, gambar(m, j, m === 'bsk' || m === 'sgl' ? 'scoop' : 'bulat', 'b'));
   return { id: 'm-' + m, nama: C.MODEL[m].nama, ket: KET[m] || '' };
 });
+// depan di atas, belakang di bawah; gambar dari gambarKerah() di chassis, termasuk pasangan kerah belakangnya
+const kotak = (svg, vb, y) => `<svg x="0" y="${y}" width="${vb[2]}" height="${vb[3]}" viewBox="${vb.join(' ')}" fill-rule="evenodd">${svg.replace(/^[^>]*>/, '')}`;
 const kerah = Object.entries(C.BAGIAN.kerah.opsi).map(([k, nama]) => {
-  const j = jenisDari('kerah', k), dalam = ['scoop', 'vdalam'].includes(k), s = garis(gambar(dalam ? 'bsk' : 'std', j, k, 'a', 0));
-  fs.writeFileSync(`${OUT}/k-${k}.svg`, s.replace(/viewBox="[^"]+"/, 'viewBox="2250 980 6142 4300"').replace(/<g id="(PANEL_BELAKANG|JAHITAN)">[\s\S]*?\n(?=<g id=|<\/svg>)/g, ''));
-  return { id: 'k-' + k, nama };
-});
-const olahraga = Object.fromEntries(Object.entries(C.JENIS).map(([j, J]) => [j, { model: J.model.map(m => 'm-' + m), kerah: J.kerah.map(k => 'k-' + k) }]));
+  const [d, b] = C.gambarKerah(k); if (/NaN|undefined|Infinity/.test(d + b)) throw new Error('gambar rusak: kerah ' + k);
+  fs.writeFileSync(`${OUT}/k-${k}.svg`, garis(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 6700 6350">${kotak(d, [1970.9, 1000, 6700, 4100], 0)}${kotak(b, [16729.2, 7560, 6700, 2250], 4100)}</svg>`));
+  return { id: 'k-' + k, nama, baru: !!C.REF[k] };
+}).sort((a, b) => b.baru - a.baru);
+const olahraga = Object.fromEntries(Object.entries(C.JENIS).map(([j, J]) => [j, { model: J.model.map(m => 'm-' + m), kerah: kerah.map(k => k.id).filter(i => J.kerah.includes(i.slice(2))) }]));
 fs.writeFileSync(path.join(__dirname, '../public/pilihan.json'), JSON.stringify({ model, kerah, olahraga }, null, 1));
 console.log(model.length + ' potongan, ' + kerah.length + ' kerah');

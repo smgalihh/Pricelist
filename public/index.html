@@ -102,7 +102,8 @@ section.alt{background:var(--soft)}
 /* potongan & kerah */
 .sub{font-size:clamp(20px,2.4vw,26px);font-weight:750;font-stretch:85%;margin:0 0 14px}.grid+.sub{margin-top:36px}
 .grid.pm{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.grid.pm .im{aspect-ratio:2/1;background-size:88% auto}
-.grid.pk2{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.grid.pk2 .im{aspect-ratio:10/7;background-color:#fff;background-size:cover}.pk2 .nm{font-size:16px}
+.grid.pk2{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.grid.pk2 .im{aspect-ratio:67/63.5;background-color:#fff;background-size:cover}.pk2 .nm{font-size:16px}
+.ringkas .ck:nth-child(n+13){display:none}@media(max-width:620px){.ringkas .ck:nth-child(n+7){display:none}}.lagi{margin-top:16px}
 /* katalog & porto */
 .filter{display:flex;gap:6px;flex-wrap:wrap}
 .filter button{min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:14.5px}
@@ -185,9 +186,10 @@ dialog::backdrop{background:#0b1220e6}
 </div></section>
 
 <section class="blk alt" id="pilihan"><div class="w">
-  <div class="kepala"><div><span class="label">Model jersey</span><h2 class="cond">Potongan & kerah</h2></div><p>Model yang tersedia untuk <span id="plNama"></span>. Warna di gambar hanya contoh. Kerah yang termasuk mengikuti series; model lain dikonfirmasi saat konsultasi.</p></div>
+  <div class="kepala"><div><span class="label">Model jersey</span><h2 class="cond">Potongan & kerah</h2></div><p>Model yang tersedia untuk <span id="plNama"></span>. Warna di gambar hanya contoh. Gambar kerah: atas tampak depan, bawah tampak belakang. Kerah yang termasuk mengikuti series; model lain dikonfirmasi saat konsultasi.</p></div>
   <h3 class="sub">Potongan dasar</h3><div class="grid pm" id="gModel"></div>
-  <h3 class="sub">Pilihan kerah</h3><div class="grid pk2" id="gKerah"></div>
+  <div id="bBaru"><h3 class="sub" style="margin-top:36px">Kerah model 26/27</h3><div class="grid pk2 ringkas" id="gBaru"></div><button class="btn lagi" data-l="gBaru"></button></div>
+  <div id="bKerah"><h3 class="sub" style="margin-top:36px">Pilihan kerah lainnya</h3><div class="grid pk2 ringkas" id="gKerah"></div><button class="btn lagi" data-l="gKerah"></button></div>
 </div></section>
 
 <section class="blk" id="katalog"><div class="w">
@@ -257,12 +259,15 @@ function daftarPilihan(j){const t=D.tutupPilihan||[],ok=(PL.olahraga[o]||PL.olah
 function pilihan(){
   const m=daftarPilihan('model'),k=daftarPilihan('kerah');
   $('pilihan').hidden=!m.length&&!k.length; $('cModel').hidden=$('pilihan').hidden; $('plNama').textContent=sport().nama;
-  for(const [id,L] of [['gModel',m],['gKerah',k]]){
+  const kb=k.filter(x=>x.baru),kl=k.filter(x=>!x.baru);
+  for(const [id,L] of [['gModel',m],['gBaru',kb],['gKerah',kl]]){
     $(id).hidden=$(id).previousElementSibling.hidden=!L.length;
+    const t=document.querySelector(`[data-l=${id}]`);if(t){const batas=matchMedia('(max-width:620px)').matches?6:12;$(id).classList.add('ringkas');t.hidden=L.length<=batas;t.textContent=`Lihat semua ${L.length} model`;t.onclick=()=>{$(id).classList.remove('ringkas');t.hidden=true}}
     $(id).innerHTML=L.map(x=>`<button class="ck" data-g="${esc(x.id)}" data-t="${esc(x.nama)}"><div class="im" style="background-image:url('/pilihan/${esc(x.id)}.svg')"></div><div><div class="nm">${esc(x.nama)}</div>${x.ket?`<div class="md">${esc(x.ket)}</div>`:''}</div></button>`).join('');
     $(id).onclick=e=>{const b=e.target.closest('.ck');if(b)buka('/pilihan/'+b.dataset.g+'.svg',b.dataset.t)};
   }
-  for(const [id,L] of [['cPot',m],['cKer',k]]){const v=$(id).value;$(id).innerHTML='<option value="">Pilih…</option>'+L.map(x=>`<option>${esc(x.nama)}</option>`).join('');if(L.some(x=>x.nama===v))$(id).value=v}
+  const ops=L=>L.map(x=>`<option>${esc(x.nama)}</option>`).join(''),grup=(j,L)=>L.length?`<optgroup label="${j}">${ops(L)}</optgroup>`:'';
+  for(const [id,L,h] of [['cPot',m,ops(m)],['cKer',k,grup('Model 26/27',kb)+grup('Lainnya',kl)]]){const v=$(id).value;$(id).innerHTML='<option value="">Pilih…</option>'+h;if(L.some(x=>x.nama===v))$(id).value=v}
   nota();
 }
 
