@@ -59,9 +59,10 @@ section.alt{background:var(--soft)}
 .paket h3{font-size:clamp(22px,2.6vw,28px);font-weight:750;font-stretch:85%}
 .paket .pk{color:var(--mut);margin-top:2px}
 .seri{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
-@media(max-width:980px){.seri{grid-template-columns:repeat(4,minmax(240px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-inline:calc(-1*clamp(16px,4vw,32px));padding-inline:clamp(16px,4vw,32px)}.kartu{scroll-snap-align:start}}
+@media(max-width:980px){.seri{grid-template-columns:repeat(4,minmax(268px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-inline:calc(-1*clamp(16px,4vw,32px));padding-inline:clamp(16px,4vw,32px);scroll-padding-inline:clamp(16px,4vw,32px)}.kartu{scroll-snap-align:start}}
 .kartu{border:1.5px solid var(--line);border-radius:var(--r);padding:22px 20px;display:flex;flex-direction:column;gap:14px;background:#fff;position:relative}
 .kartu .nm{font-size:13px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--navy)}
+.kartu .nm{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:24px}.kartu .rek{white-space:nowrap;padding:3px 9px;border-radius:999px;background:var(--navy);color:#fff;font-size:12px;font-weight:650;letter-spacing:0;text-transform:none}
 .kartu .hrg{font-size:clamp(30px,3vw,38px);font-weight:800;font-stretch:80%;line-height:1}
 .kartu .hrg small{font-size:15px;font-weight:550;color:var(--mut);font-stretch:100%}
 .kartu .hk{font-size:22px;font-weight:700;font-stretch:85%;color:var(--navy);line-height:1.15}
@@ -247,11 +248,11 @@ function pilih(id,awal){
   $('hJudul').textContent=s.nama;
   $('paket').innerHTML=s.paket.map(p=>{
     const ada=D.series.map(sr=>harga(p.id,sr.id)).filter(Boolean), min=ada.length?Math.min(...ada):0;
-    return `<div class="paket"><h3>${esc(p.nama)}</h3>${p.ket?`<p class="pk">${esc(p.ket)}</p>`:''}<div class="seri">${D.series.map((sr,i)=>{const h=harga(p.id,sr.id);
-      return `<div class="kartu${i===D.series.length-1&&h?' top':''}"><div class="nm">${esc(sr.nama)} Series</div>${h?`<div class="hrg">${rp(h)} <small>/pcs</small></div>`:'<div class="hk">Hubungi kami</div>'}${sr.ket?`<p class="ket">${esc(sr.ket)}</p>`:''}${sr.isi.length?`<ul>${sr.isi.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<button class="pilih" data-p="${esc(p.id)}" data-s="${esc(sr.id)}">Hitung paket ini</button></div>`}).join('')}</div></div>`}).join('');
+    return `<div class="paket"><h3>${esc(p.nama)}</h3>${p.ket?`<p class="pk">${esc(p.ket)}</p>`:''}<div class="seri">${D.series.map(sr=>{const h=harga(p.id,sr.id);
+      return `<div class="kartu${sr.utama?' top':''}"><div class="nm">${esc(sr.nama)} Series${sr.utama?' <span class="rek">Rekomendasi</span>':''}</div>${h?`<div class="hrg">${rp(h)} <small>/pcs</small></div>`:'<div class="hk">Hubungi kami</div>'}${sr.ket?`<p class="ket">${esc(sr.ket)}</p>`:''}${sr.isi.length?`<ul>${sr.isi.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<button class="pilih" data-p="${esc(p.id)}" data-s="${esc(sr.id)}">Hitung paket ini</button></div>`}).join('')}</div></div>`}).join('');
   $('paket').onclick=e=>{const b=e.target.closest('.pilih');if(!b)return;cPk=b.dataset.p;cSr=b.dataset.s;seg();nota();$('hitung').scrollIntoView()};
   const info=[];
-  if(D.minOrder)info.push(`<span class="chip">Minimal order <b>${D.minOrder} pcs</b></span>`);
+  if(D.minOrder)info.push(D.tambahKurang?`<span class="chip">Harga berlaku mulai <b>${D.minOrder} pcs</b>, di bawah itu <b>+${rp(D.tambahKurang)}</b>/pcs</span>`:`<span class="chip">Minimal order <b>${D.minOrder} pcs</b></span>`);
   if(D.dp)info.push(`<span class="chip">DP <b>${esc(D.dp)}</b></span>`);
   D.grosir.forEach(g=>info.push(`<span class="chip">Mulai <b>${g.min} pcs</b>, hemat <b>${rp(g.potong)}</b>/pcs</span>`));
   $('info').innerHTML=info.join('');
@@ -277,9 +278,10 @@ function nota(){
   if(len&&biaya('lengan')){baris.push(['Lengan panjang/3/4/7/8',`${len} × ${rp(biaya('lengan'))}`]);tot+=len*biaya('lengan')}
   if(potong&&h){baris.push([`Potongan grosir (≥${g.min} pcs)`,`− ${n} × ${rp(potong)}`]);tot-=n*potong}
   const kurang=D.minOrder&&n&&n<D.minOrder;
+  if(kurang&&D.tambahKurang&&h){baris.push([`Order di bawah ${D.minOrder} pcs`,`${n} × ${rp(D.tambahKurang)}`]);tot+=n*D.tambahKurang}
   $('nota').innerHTML=baris.map(b=>`<div class="bar2"><span>${esc(b[0])}</span><span>${esc(b[1])}</span></div>`).join('')+
     `<div class="tot"><span>${n} pcs</span><b>${h&&n?rp(tot):'—'}</b></div>`+
-    `<p class="cat">${!h?'Harga series ini diberikan saat konsultasi.':kurang?`Minimal order ${D.minOrder} pcs.`:!n?'Isi jumlah pcs untuk melihat total.':'Estimasi, belum termasuk ongkir. Harga final dikonfirmasi admin.'}</p>`+
+    `<p class="cat">${!h?'Harga series ini diberikan saat konsultasi.':kurang&&!D.tambahKurang?`Minimal order ${D.minOrder} pcs.`:!n?'Isi jumlah pcs untuk melihat total.':'Estimasi, belum termasuk ongkir. Harga final dikonfirmasi admin.'}</p>`+
     `<a class="btn solid" target="_blank" rel="noopener" href="${esc(waLink(pesanWA(s,p,sr,h,q,len,n,tot,potong)))}">Kirim ke WhatsApp</a>`;
 }
 function pesanWA(s,p,sr,h,q,len,n,tot,potong){

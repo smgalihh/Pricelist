@@ -32,9 +32,13 @@ s, _, h = req('POST', '/masuk', 'sandi=' + SANDI, {**F, 'Origin': O}); ck = h.ge
 H = {'Cookie': ck, 'Origin': O, 'Content-Type': 'application/json'}
 A = json.loads(req('GET', '/api/admin/data', None, H)[1]); cek('admin membaca data + katalog', A['katalog']['ada'])
 
+# isi awal: semua harga terisi, series rekomendasi, aturan jumlah
+cek('isi awal: 36 harga', len(d['data']['harga']) == 36 and d['data']['harga']['futsal.fullset.exclusive'] == 219000)
+cek('isi awal: Elite direkomendasikan', [x['id'] for x in d['data']['series'] if x.get('utama')] == ['elite'])
+
 # simpan data: harga, HTML jahat dibersihkan lewat escape di halaman, kolom asing dibuang
 D = A['data']; D['harga']['futsal.jersey.starter'] = 149000; D['harga']['voli.jersey.elite'] = 159000; D['harga']['x.y.z'] = 5
-D['series'][0]['isi'] = ['Bahan Dryfit', 'Full printing sublim', '<img src=x onerror=alert(1)>']; D['minOrder'] = 12; D['dp'] = '50%'; D['grosir'] = [{'min': 24, 'potong': 5000}]
+D['series'][0]['isi'] = ['Bahan Dryfit', 'Full printing sublim', '<img src=x onerror=alert(1)>']; D['minOrder'] = 12; D['tambahKurang'] = 15000; D['dp'] = '50%'; D['grosir'] = [{'min': 24, 'potong': 5000}]
 D['jahat'] = 'x'; D['sembunyi'] = []
 s, b, _ = req('PUT', '/api/admin/data', json.dumps(D), H); r = json.loads(b); cek(f'simpan data {s}', s == 200 and 'jahat' not in r['data'] and 'x.y.z' not in r['data']['harga'] and r['data']['harga']['futsal.jersey.starter'] == 149000)
 cek('PUT dari situs lain ditolak', req('PUT', '/api/admin/data', json.dumps(D), {**H, 'Origin': 'https://jahat.example'})[0] == 403)
@@ -69,6 +73,8 @@ with sync_playwright() as p:
     pg.click('.pilih >> nth=0'); pg.fill('#cQty input[data-u=std]', '20'); pg.fill('#cQty input[data-u=u2]', '4'); pg.fill('#cLengan', '6'); pg.wait_for_timeout(200)
     t = pg.inner_text('#nota'); exp = 24 * 149000 + 4 * 10000 + 6 * 10000 - 24 * 5000
     cek(f'kalkulator total benar ({exp})', ('Rp' + f'{exp:,}'.replace(',', '.')) in t)
+    pg.fill('#cQty input[data-u=std]', '6'); pg.fill('#cQty input[data-u=u2]', '0'); pg.fill('#cLengan', '0'); pg.wait_for_timeout(200)
+    cek('di bawah minimal kena tambahan', 'Rp984.000' in pg.inner_text('#nota')); pg.fill('#cQty input[data-u=std]', '20'); pg.fill('#cQty input[data-u=u2]', '4'); pg.fill('#cLengan', '6'); pg.wait_for_timeout(200)
     wa = pg.get_attribute('#nota a', 'href'); cek('tautan WhatsApp berisi rincian', 'wa.me/6285168882988' in wa and '24%20pcs' in wa)
     pg.screenshot(path='/tmp/pl_2.png'); pg.click('[data-o=voli]'); pg.wait_for_timeout(300); cek('ganti ke voli', 'Rp159.000' in pg.inner_text('#paket'))
     pg.locator('#katalog').scroll_into_view_if_needed(); pg.click('#kFilter [data-f=semua]'); pg.wait_for_timeout(800); cek('katalog tampil', pg.locator('#kGrid .ck').count() >= 1)
@@ -80,6 +86,7 @@ with sync_playwright() as p:
     m.goto(O + '/?o=voli#hitung'); m.wait_for_timeout(800); m.screenshot(path='/tmp/pl_m2.png')
     c = br.new_page(viewport={'width': 1100, 'height': 1400}); c.on('pageerror', lambda e: er.append(str(e)))
     c.goto(O + '/cetak'); c.wait_for_selector('.hal'); c.wait_for_timeout(1500); n = c.locator('.hal').count(); cek(f'halaman PDF: {n} halaman', n >= 6)
+    cek('isi PDF tidak terpotong', c.evaluate("[...document.querySelectorAll('.hal')].every(h=>h.scrollHeight<=h.clientHeight+1)"))
     c.screenshot(path='/tmp/pl_c1.png'); c.emulate_media(media='print'); c.pdf(path='/tmp/pricelist-uji.pdf', format='A4', print_background=True, prefer_css_page_size=True)
     a = br.new_page(viewport={'width': 1300, 'height': 900}); a.on('pageerror', lambda e: er.append(str(e))); a.on('dialog', lambda d: d.accept())
     a.goto(O + '/admin'); a.fill('[name=sandi]', SANDI); a.click('button'); a.wait_for_selector('[data-h]'); a.screenshot(path='/tmp/pl_a1.png')

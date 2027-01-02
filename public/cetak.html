@@ -13,17 +13,17 @@ h1,h2,h3,p{margin:0}
 .alat button{font:inherit;font-weight:700;min-height:42px;padding:0 18px;border-radius:999px;border:0;background:var(--acc);color:#fff;cursor:pointer}
 .alat .k{font-size:13px;color:#c7d2e6;flex-basis:100%}
 .hal{width:210mm;height:297mm;margin:16px auto;background:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 20px #0002;break-after:page}
-.atas{flex:none;background:var(--navy);color:#fff;padding:13mm 14mm 9mm;position:relative;overflow:hidden}
+.atas{flex:none;background:var(--navy);color:#fff;padding:10mm 14mm 8mm;position:relative;overflow:hidden}
 .atas::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 9mm,#ffffff0a 9mm 18mm);mask:linear-gradient(90deg,transparent 40%,#000)}
 .logo{display:block;background:#fff;-webkit-mask:url(/logo-elvos.png) left center/contain no-repeat;mask:url(/logo-elvos.png) left center/contain no-repeat;width:30mm;height:15mm}
 .atas .r{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1}
 .atas small{font-size:8.5pt;letter-spacing:.14em;text-transform:uppercase;color:#9fb4d9;font-weight:700}
-.atas h1{font-size:40pt;line-height:.9;font-weight:800;font-stretch:72%;text-transform:uppercase;margin-top:7mm;position:relative;z-index:1}
+.atas h1{font-size:36pt;line-height:.9;font-weight:800;font-stretch:72%;text-transform:uppercase;margin-top:5mm;position:relative;z-index:1}
 .atas h1 em{font-style:normal;color:var(--acc)}
-.isi{padding:8mm 14mm;flex:1;display:flex;flex-direction:column;gap:6mm}
+.isi{padding:6mm 14mm;flex:1;display:flex;flex-direction:column;gap:4.5mm}
 h2{font-size:9pt;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:800;margin-bottom:2.5mm}
 table{width:100%;border-collapse:collapse}
-th,td{padding:2.6mm 2.4mm;border-bottom:.3mm solid var(--line);text-align:left;vertical-align:top}
+th,td{padding:2.2mm 2.4mm;border-bottom:.3mm solid var(--line);text-align:left;vertical-align:top}
 thead th{font-size:8pt;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);border-bottom:.6mm solid var(--navy)}
 td.h{font-size:15pt;font-weight:800;font-stretch:80%;white-space:nowrap}td.h.k{font-size:9.5pt;font-weight:600;color:var(--mut);font-stretch:100%}
 td.p b{display:block;font-size:11.5pt}td.p span{color:var(--mut);font-size:8.5pt}
@@ -31,6 +31,7 @@ td.p b{display:block;font-size:11.5pt}td.p span{color:var(--mut);font-size:8.5pt
 .fitur ul{margin:1.5mm 0 0;padding-left:4mm;font-size:9pt}
 .dua{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
 .tb{display:grid;gap:1.6mm}.tb div{display:flex;justify-content:space-between;gap:4mm;border-bottom:.3mm dashed var(--line);padding-bottom:1.6mm}.tb b{white-space:nowrap}
+.langkah{display:grid;grid-template-columns:repeat(5,1fr);gap:4mm;font-size:8.5pt;line-height:1.35;color:var(--mut)}.langkah b{display:block;font-size:9.5pt;color:#14181f}
 ul.ket{margin:0;padding-left:4.5mm;display:grid;gap:1.2mm;font-size:9.5pt}
 .kaki{flex:none;background:#0c1c38;color:#d5deee;padding:5mm 14mm;font-size:8.5pt;display:flex;justify-content:space-between;gap:6mm}
 .kaki b{color:#fff}
@@ -47,13 +48,13 @@ let D,KAT=[];
 function kaki(){const k=D.kontak;return `<div class="kaki"><div><b>Elvos Official</b> · ${esc(k.alamat)}</div><div style="text-align:right;white-space:nowrap">${k.waTampil?`WA <b>${esc(k.waTampil)}</b><br>`:''}${k.ig?`IG @${esc(k.ig)}`:''}</div></div>`}
 function atas(judul,sub){const t=D.diperbarui?new Date(D.diperbarui).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'';return `<div class="atas"><div class="r"><span class="logo"></span><small>Pricelist ${new Date().getFullYear()}${t?' · per '+t:''}</small></div><h1>${judul}<br><em>${sub}</em></h1></div>`}
 function halaman(o){
-  const sr=D.series, info=[D.minOrder&&`Minimal order ${D.minOrder} pcs`,D.dp&&`DP ${D.dp}`,...D.grosir.map(g=>`Mulai ${g.min} pcs hemat ${rp(g.potong)}/pcs`)].filter(Boolean);
+  const sr=D.series, info=[D.minOrder&&(D.tambahKurang?`Harga berlaku mulai ${D.minOrder} pcs, di bawah itu +${rp(D.tambahKurang)}/pcs`:`Minimal order ${D.minOrder} pcs`),D.dp&&`DP ${D.dp}`,...D.grosir.map(g=>`Mulai ${g.min} pcs hemat ${rp(g.potong)}/pcs`)].filter(Boolean);
   return `<section class="hal">${atas(esc(o.nama),'Custom jersey')}<div class="isi">
   <div><h2>Harga per pcs</h2><table><thead><tr><th style="width:34%">Paket</th>${sr.map(s=>`<th>${esc(s.nama)}</th>`).join('')}</tr></thead><tbody>${o.paket.map(p=>`<tr><td class="p"><b>${esc(p.nama)}</b><span>${esc(p.ket)}</span></td>${sr.map(s=>{const h=D.harga[`${o.id}.${p.id}.${s.id}`];return h?`<td class="h">${rp(h)}</td>`:'<td class="h k">Hubungi kami</td>'}).join('')}</tr>`).join('')}</tbody></table></div>
   ${sr.some(s=>s.isi.length||s.ket)?`<div><h2>Isi tiap series</h2><div class="fitur" style="grid-template-columns:repeat(${sr.length},1fr)">${sr.map(s=>`<div><b>${esc(s.nama)}</b>${s.ket?`<p style="font-size:9pt;color:var(--mut);margin-top:1mm">${esc(s.ket)}</p>`:''}${s.isi.length?`<ul>${s.isi.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`).join('')}</div></div>`:''}
   <div class="dua"><div><h2>Biaya tambahan per pcs</h2><div class="tb">${D.tambahan.map(t=>`<div><span>${esc(t.nama)}</span><b>+${rp(t.biaya)}</b></div>`).join('')}</div>${info.length?`<p style="margin-top:3mm;font-weight:700">${info.map(esc).join(' · ')}</p>`:''}</div>
   <div><h2>Ketentuan</h2><ul class="ket">${D.ketentuan.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
-  <div><h2>Cara order</h2><div class="tb">${D.alur.map((a,i)=>`<div><span><b>${String(i+1).padStart(2,'0')} ${esc(a[0])}</b> — ${esc(a[1])}</span></div>`).join('')}</div></div>
+  <div><h2>Cara order</h2><div class="langkah">${D.alur.map((a,i)=>`<div><b>${String(i+1).padStart(2,'0')} ${esc(a[0])}</b>${esc(a[1])}</div>`).join('')}</div></div>
   </div>${kaki()}</section>`;
 }
 function hKatalog(L){let out='';for(let i=0;i<L.length;i+=12){out+=`<section class="hal">${atas('Katalog','chassis')}<div class="isi"><div class="kat">${L.slice(i,i+12).map(k=>`<div><img src="/k/${esc(k.id)}" alt=""><p><b>${esc(k.kode)}</b>${esc(k.nama)}<br><span style="color:var(--mut)">${esc([k.model,k.jenisNama].filter(Boolean).join(' · '))}</span></p></div>`).join('')}</div></div>${kaki()}</section>`}return out}

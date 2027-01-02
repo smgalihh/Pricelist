@@ -17,6 +17,8 @@ export class Data extends DurableObject {
       this.sql.exec('CREATE TABLE IF NOT EXISTS porto (id TEXT PRIMARY KEY, judul TEXT, olahraga TEXT, tahun TEXT, ket TEXT, urut INTEGER, w INTEGER, h INTEGER, besar BLOB, kecil BLOB)');
       this.sql.exec('CREATE TABLE IF NOT EXISTS gagal (waktu INTEGER NOT NULL, asal TEXT NOT NULL)');
       if (!this.sql.exec("SELECT 1 FROM info WHERE kunci = 'data'").toArray().length) this.sql.exec("INSERT INTO info VALUES ('data', ?)", JSON.stringify(awal));
+      // selama admin belum pernah menyimpan (diperbarui kosong), isi mengikuti awal.js
+      else if (!this.data().diperbarui) this.simpan(JSON.stringify(awal));
     });
   }
   data() { return JSON.parse(this.sql.exec("SELECT nilai FROM info WHERE kunci = 'data'").one().nilai); }
@@ -42,7 +44,7 @@ const daftar = (v, n, f) => (Array.isArray(v) ? v : []).slice(0, n).map(f).filte
 function bersihkan(d) {
   const olahraga = daftar(d.olahraga, 12, o => kode(o?.id) && { id: o.id, nama: teks(o.nama, 40) || o.id, pendek: teks(o.pendek, 16) || teks(o.nama, 16), aktif: o.aktif !== false,
     paket: daftar(o.paket, 6, p => kode(p?.id) && { id: p.id, nama: teks(p.nama, 40) || p.id, ket: teks(p.ket, 120) }) });
-  const series = daftar(d.series, 6, s => kode(s?.id) && { id: s.id, nama: teks(s.nama, 30) || s.id, ket: teks(s.ket, 160), isi: daftar(s.isi, 12, x => teks(x, 100)) });
+  const series = daftar(d.series, 6, s => kode(s?.id) && { id: s.id, nama: teks(s.nama, 30) || s.id, ket: teks(s.ket, 160), utama: s.utama === true, isi: daftar(s.isi, 12, x => teks(x, 100)) });
   const harga = {};
   for (const o of olahraga) for (const p of o.paket) for (const s of series) { const k = `${o.id}.${p.id}.${s.id}`, v = angka(d.harga?.[k], 1e7); if (v) harga[k] = v; }
   const k = d.kontak || {};
@@ -53,7 +55,7 @@ function bersihkan(d) {
     tambahan: daftar(d.tambahan, 10, t => teks(t?.nama, 60) && { nama: teks(t.nama, 60), biaya: angka(t.biaya, 1e7), jenis: ['lengan', 'u2', 'u4', 'u6', 'lain'].includes(t.jenis) ? t.jenis : 'lain' }),
     grosir: daftar(d.grosir, 6, g => angka(g?.min, 1e5) && angka(g?.potong, 1e6) && { min: angka(g.min, 1e5), potong: angka(g.potong, 1e6) }).sort((a, b) => a.min - b.min),
     ketentuan: daftar(d.ketentuan, 15, x => teks(x, 160)),
-    minOrder: angka(d.minOrder, 1e4), dp: teks(d.dp, 40),
+    minOrder: angka(d.minOrder, 1e4), tambahKurang: angka(d.tambahKurang, 1e6), dp: teks(d.dp, 40),
     alur: daftar(d.alur, 8, a => Array.isArray(a) && teks(a[0], 30) && [teks(a[0], 30), teks(a[1], 120)]),
     kontak: { wa: String(k.wa ?? '').replace(/\D/g, '').slice(0, 15), waTampil: teks(k.waTampil, 24), ig: teks(k.ig, 30).replace(/^@/, ''), email: teks(k.email, 60), alamat: teks(k.alamat, 200) },
     sembunyi: daftar(d.sembunyi, 500, x => /^pp-\d{3,6}-v\d{1,4}$/.test(x) && x),

@@ -90,8 +90,10 @@ function pPaket(){
 function pSeries(){
   P('series').innerHTML=`<p class="ket" style="margin:4px 0 14px">Series berlaku untuk semua olahraga. Isi tiap baris di "Isi series" jadi satu poin di pricelist (mis. bahan, printing, kerah).</p>`+D.series.map((s,i)=>`<div class="kartu"><div class="kp"><h2>${esc(s.nama)} Series</h2><div style="display:flex;gap:6px">${i?`<button class="btn" data-naik="${i}">↑</button>`:''}<button class="btn x" data-hapus="${i}">Hapus</button></div></div>
    <div class="g2"><label>Nama<input data-s="${i}" data-k="nama" value="${esc(s.nama)}"></label><label>Keterangan singkat<input data-s="${i}" data-k="ket" value="${esc(s.ket)}" placeholder="mis. Pilihan hemat untuk latihan"></label></div>
+   <label class="sw" style="margin-top:12px"><input type="checkbox" data-utama="${i}" ${s.utama?'checked':''}> Tandai sebagai "Rekomendasi" (satu series saja)</label>
    <label style="margin-top:12px">Isi series (satu poin per baris)<textarea data-s="${i}" data-k="isi" placeholder="Bahan Dryfit Milano&#10;Full printing sublim&#10;Kerah rib">${esc(s.isi.join('\n'))}</textarea></label></div>`).join('')+`<button class="btn n" id="tambahS">+ Series</button>`;
   P('series').oninput=e=>{const t=e.target;if(t.dataset.s==null)return;const s=D.series[t.dataset.s];s[t.dataset.k]=t.dataset.k==='isi'?t.value.split('\n').map(x=>x.trim()).filter(Boolean):t.value;tandai()};
+  P('series').onchange=e=>{const v=e.target.dataset.utama;if(v==null)return;D.series.forEach((s,i)=>s.utama=i===+v&&e.target.checked);tandai();gambar()};
   P('series').onclick=e=>{const b=e.target;let v;
     if(b.id==='tambahS'){const n=prompt('Nama series baru:');if(!n)return;D.series.push({id:slug(n,D.series.map(s=>s.id)),nama:n,ket:'',isi:[]})}
     else if((v=b.dataset.hapus)!=null){if(!confirm('Hapus series '+D.series[v].nama+'? Harganya ikut terhapus.'))return;D.series.splice(v,1)}
@@ -101,14 +103,14 @@ function pBiaya(){
   const J={lengan:'Lengan panjang/3/4/7/8',u2:'Ukuran 2XL–3XL',u4:'Ukuran 4XL–5XL',u6:'Ukuran 6XL+/custom',lain:'Lainnya (hanya tampil)'};
   P('biaya').innerHTML=`<div class="kartu"><h2>Biaya tambahan per pcs</h2><p class="ket">Jenis menentukan cara hitung di kalkulator.</p>${D.tambahan.map((t,i)=>`<div class="baris" style="grid-template-columns:2fr 1fr 1.3fr auto"><input data-t="${i}" data-k="nama" value="${esc(t.nama)}" aria-label="Nama biaya"><div class="rp"><input inputmode="numeric" data-t="${i}" data-k="biaya" value="${fmt(t.biaya)}" aria-label="Biaya"></div><select data-t="${i}" data-k="jenis">${Object.entries(J).map(([k,v])=>`<option value="${k}" ${t.jenis===k?'selected':''}>${v}</option>`).join('')}</select><button class="btn x" data-ht="${i}">Hapus</button></div>`).join('')}<button class="btn" id="tt">+ Biaya</button></div>
   <div class="kartu"><h2>Potongan grosir</h2><p class="ket">Potongan per pcs mulai jumlah tertentu. Kosongkan kalau tidak ada.</p>${D.grosir.map((g,i)=>`<div class="baris" style="grid-template-columns:1fr 1fr auto"><label>Mulai (pcs)<input inputmode="numeric" data-g="${i}" data-k="min" value="${g.min}"></label><label>Potongan per pcs<div class="rp"><input inputmode="numeric" data-g="${i}" data-k="potong" value="${fmt(g.potong)}"></div></label><button class="btn x" data-hg="${i}" style="align-self:end">Hapus</button></div>`).join('')}<button class="btn" id="tg">+ Potongan</button></div>
-  <div class="kartu"><h2>Ketentuan order</h2><div class="g2" style="margin-bottom:12px"><label>Minimal order (pcs, 0 = tidak ada)<input inputmode="numeric" id="minO" value="${D.minOrder||''}"></label><label>DP<input id="dp" value="${esc(D.dp)}" placeholder="mis. 50%"></label></div>
+  <div class="kartu"><h2>Ketentuan order</h2><div class="g2" style="margin-bottom:12px"><label>Minimal order (pcs, 0 = tidak ada)<input inputmode="numeric" id="minO" value="${D.minOrder||''}"></label><label>Tambahan per pcs di bawah minimal (0 = tidak ada)<input inputmode="numeric" id="tKurang" value="${fmt(D.tambahKurang)}"></label><label>DP<input id="dp" value="${esc(D.dp)}" placeholder="mis. 50%"></label></div>
   <label>Ketentuan (satu poin per baris)<textarea id="ketn">${esc(D.ketentuan.join('\n'))}</textarea></label>
   <label style="margin-top:12px">Cara order (satu langkah per baris, format: Judul | keterangan)<textarea id="alur">${esc(D.alur.map(a=>a[0]+' | '+a[1]).join('\n'))}</textarea></label></div>`;
   const num=v=>+String(v).replace(/\D/g,'')||0;
   P('biaya').oninput=e=>{const t=e.target;
     if(t.dataset.t!=null)D.tambahan[t.dataset.t][t.dataset.k]=t.dataset.k==='biaya'?num(t.value):t.value;
     else if(t.dataset.g!=null)D.grosir[t.dataset.g][t.dataset.k]=num(t.value);
-    else if(t.id==='minO')D.minOrder=num(t.value);else if(t.id==='dp')D.dp=t.value;
+    else if(t.id==='minO')D.minOrder=num(t.value);else if(t.id==='tKurang')D.tambahKurang=num(t.value);else if(t.id==='dp')D.dp=t.value;
     else if(t.id==='ketn')D.ketentuan=t.value.split('\n').map(x=>x.trim()).filter(Boolean);
     else if(t.id==='alur')D.alur=t.value.split('\n').map(x=>x.split('|').map(y=>y.trim())).filter(a=>a[0]).map(a=>[a[0],a[1]||'']);else return;tandai()};
   P('biaya').onchange=e=>{const t=e.target;if(t.dataset.t!=null)D.tambahan[t.dataset.t][t.dataset.k]=t.dataset.k==='biaya'?num(t.value):t.value;tandai()};

@@ -6,7 +6,7 @@ Pricelist custom jersey Elvos untuk customer (publik, hanya baca) dengan halaman
 - `public/index.html`: halaman customer. Harga per olahraga dan series, biaya tambahan, kalkulator estimasi + tombol WhatsApp, katalog chassis, portofolio, cara order.
 - `public/cetak.html` (dibuka di `/cetak`): versi A4 untuk disimpan sebagai PDF, satu halaman per olahraga + halaman katalog.
 - `src/admin.html` (dibuka di `/admin`, wajib login): ubah harga, olahraga & paket, series, biaya tambahan, grosir, ketentuan, kontak, sembunyikan desain katalog, unggah portofolio. Disimpan di `src/` supaya tidak bisa diambil tanpa login.
-- `src/worker.js`: API, login admin, database (Durable Object SQLite: data pricelist + foto portofolio). `src/awal.js`: isi awal, hanya dipakai sekali saat database pertama dibuat.
+- `src/worker.js`: API, login admin, database (Durable Object SQLite: data pricelist + foto portofolio). `src/awal.js`: isi awal. Database mengikuti file ini sampai admin pertama kali menyimpan (`diperbarui` terisi); setelah itu file ini tidak berpengaruh.
 - `public/font/archivo.woff2`: font Archivo (lisensi OFL, `public/font/OFL.txt`), dipasang sendiri supaya tidak bergantung Google Fonts.
 
 ## Katalog chassis (otomatis)
@@ -23,6 +23,8 @@ Pricelist custom jersey Elvos untuk customer (publik, hanya baca) dengan halaman
 
 ## Aturan data
 - Kunci harga: `olahraga.paket.series` (mis. `futsal.fullset.elite`). Harga kosong tampil "Hubungi kami".
+- `minOrder` + `tambahKurang`: order di bawah minimal tetap bisa, dengan tambahan per pcs. Kalau `tambahKurang` 0, tampil "Minimal order".
+- `series[].utama`: satu series yang diberi label "Rekomendasi".
 - Semua teks dari admin dibersihkan di server (`bersihkan()`) dan di-escape saat ditampilkan.
 - Foto portofolio diperkecil di browser admin (1600 px + 640 px, WebP/JPG), maks. 300 foto. Hanya JPG/WebP yang diterima.
 
