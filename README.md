@@ -15,6 +15,10 @@ Pricelist custom jersey Elvos untuk customer (publik, hanya baca) dengan halaman
 - Desain baru di Chassis Studio langsung muncul (cache daftar 2 menit, gambar 1 hari). Admin bisa menyembunyikan desain tertentu.
 - Worker `chassis` harus sudah di-deploy dengan entrypoint `Publik` sebelum pricelist di-deploy.
 
+## Potongan dasar & kerah
+- `public/pilihan.json` dan `public/pilihan/*.svg` dibuat `node alat/pilihan.js` dari mesin Chassis Studio (`MODEL`, kerah, dan kecocokan per olahraga di `JENIS`). Jangan diedit manual; jalankan lagi skripnya kalau model atau kerah di chassis berubah.
+- Customer hanya melihat pilihan yang cocok untuk olahraga terpilih. Admin menyembunyikan model lewat tab Katalog & kerah (`sembunyi`, id `m-…` dan `k-…`; dikirim ke publik sebagai `tutupPilihan`).
+
 ## Cloudflare
 - Nama Worker: `pricelist` (sama dengan `name` di `wrangler.jsonc`), alamat https://pricelist.elvosofficial.workers.dev. Deploy command: `npx wrangler deploy`, tanpa build command. Data pricelist dan portofolio tersimpan di Worker ini, jadi jangan ganti namanya setelah data diisi.
 - Kata sandi admin: Settings > Variables and Secrets > Add, tipe **Secret**, nama `SANDI`, minimal 10 karakter. Halaman customer tetap jalan walau sandi belum diisi; hanya admin yang terkunci.

@@ -1,0 +1,186 @@
+{
+ "model": [
+  {
+   "id": "m-std",
+   "nama": "Standar",
+   "ket": "Jahitan lengan di ujung bahu"
+  },
+  {
+   "id": "m-rg1",
+   "nama": "Raglan 1",
+   "ket": "Lengan menyambung ke leher, garis punggung melengkung di bawah kerah"
+  },
+  {
+   "id": "m-rg2",
+   "nama": "Raglan 2",
+   "ket": "Lengan menyambung ke leher, garis punggung berakhir di kerah"
+  },
+  {
+   "id": "m-rg3",
+   "nama": "Raglan 3",
+   "ket": "Lengan menyambung ke leher, garis punggung melengkung ganda"
+  },
+  {
+   "id": "m-tl",
+   "nama": "Tanpa lengan",
+   "ket": "Tanpa lengan, bahu lebar"
+  },
+  {
+   "id": "m-bsk",
+   "nama": "Basket",
+   "ket": "Tanpa lengan, lubang lengan lebih dalam"
+  },
+  {
+   "id": "m-sgl",
+   "nama": "Singlet",
+   "ket": "Bahu sempit, ringan untuk lari"
+  }
+ ],
+ "kerah": [
+  {
+   "id": "k-bulat",
+   "nama": "Bulat rib"
+  },
+  {
+   "id": "k-kecil",
+   "nama": "Bulat kecil"
+  },
+  {
+   "id": "k-vsilang",
+   "nama": "V silang"
+  },
+  {
+   "id": "k-vgeser",
+   "nama": "V silang geser"
+  },
+  {
+   "id": "k-visi",
+   "nama": "Bulat dengan ujung V"
+  },
+  {
+   "id": "k-vcelah",
+   "nama": "V dengan celah"
+  },
+  {
+   "id": "k-tegak",
+   "nama": "Tegak rendah"
+  },
+  {
+   "id": "k-scoop",
+   "nama": "Bulat dalam"
+  },
+  {
+   "id": "k-vdalam",
+   "nama": "V dalam"
+  },
+  {
+   "id": "k-polo",
+   "nama": "Polo"
+  },
+  {
+   "id": "k-vsisip",
+   "nama": "V dengan sisipan"
+  },
+  {
+   "id": "k-sudut",
+   "nama": "Bulat bersudut"
+  },
+  {
+   "id": "k-henley",
+   "nama": "Bulat berkancing"
+  },
+  {
+   "id": "k-zip",
+   "nama": "Tegak ritsleting"
+  }
+ ],
+ "olahraga": {
+  "futsal": {
+   "model": [
+    "m-std",
+    "m-rg1",
+    "m-rg2",
+    "m-rg3"
+   ],
+   "kerah": [
+    "k-bulat",
+    "k-kecil",
+    "k-vsilang",
+    "k-vgeser",
+    "k-visi",
+    "k-vcelah",
+    "k-tegak",
+    "k-vsisip",
+    "k-polo",
+    "k-sudut",
+    "k-henley"
+   ]
+  },
+  "voli": {
+   "model": [
+    "m-std",
+    "m-rg1",
+    "m-rg2",
+    "m-rg3",
+    "m-tl"
+   ],
+   "kerah": [
+    "k-bulat",
+    "k-kecil",
+    "k-vsilang",
+    "k-vgeser",
+    "k-visi",
+    "k-vcelah",
+    "k-vsisip",
+    "k-polo",
+    "k-sudut"
+   ]
+  },
+  "basket": {
+   "model": [
+    "m-bsk"
+   ],
+   "kerah": [
+    "k-scoop",
+    "k-vdalam",
+    "k-bulat",
+    "k-vsilang"
+   ]
+  },
+  "padel": {
+   "model": [
+    "m-std",
+    "m-rg1",
+    "m-rg2",
+    "m-rg3",
+    "m-tl"
+   ],
+   "kerah": [
+    "k-polo",
+    "k-vsisip",
+    "k-henley",
+    "k-zip",
+    "k-tegak",
+    "k-vcelah",
+    "k-kecil"
+   ]
+  },
+  "running": {
+   "model": [
+    "m-std",
+    "m-rg1",
+    "m-rg2",
+    "m-rg3",
+    "m-sgl"
+   ],
+   "kerah": [
+    "k-bulat",
+    "k-kecil",
+    "k-scoop",
+    "k-zip",
+    "k-visi",
+    "k-sudut"
+   ]
+  }
+ }
+}

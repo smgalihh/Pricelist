@@ -44,6 +44,10 @@ s, b, _ = req('PUT', '/api/admin/data', json.dumps(D), H); r = json.loads(b); ce
 cek('PUT dari situs lain ditolak', req('PUT', '/api/admin/data', json.dumps(D), {**H, 'Origin': 'https://jahat.example'})[0] == 403)
 cek('data terlalu besar ditolak', req('PUT', '/api/admin/data', 'x' * 200000, H)[0] == 413)
 
+# sembunyikan kerah: hilang dari daftar publik, id asing dibuang
+req('PUT', '/api/admin/data', json.dumps({**D, 'sembunyi': ['k-zip', 'k-../x']}), H); cek('kerah disembunyikan', json.loads(req('GET', '/api/data')[1])['data']['tutupPilihan'] == ['k-zip']); req('PUT', '/api/admin/data', json.dumps(D), H)
+P = json.loads(req('GET', '/pilihan.json')[1]); cek('semua gambar pilihan ada', all(req('GET', f'/pilihan/{x["id"]}.svg')[0] == 200 for x in P['model'] + P['kerah']))
+
 # portofolio
 from PIL import Image
 def gbr(w, h, c, fmt='WEBP'):
@@ -70,6 +74,9 @@ with sync_playwright() as p:
     cek('harga 149.000 tampil', 'Rp149.000' in pg.inner_text('#paket'))
     cek('HTML jahat tampil sebagai teks', '<img src=x onerror=alert(1)>' in pg.inner_text('#paket'))
     pg.screenshot(path='/tmp/pl_1.png', full_page=False)
+    pg.wait_for_selector('#gKerah .ck'); cek('potongan & kerah futsal', pg.locator('#gModel .ck').count() == 4 and pg.locator('#gKerah .ck').count() == 11)
+    pg.select_option('#cPot', label='Raglan 1'); pg.select_option('#cKer', label='Polo'); cek('potongan & kerah ikut ke WhatsApp', 'Raglan%201' in pg.get_attribute('#nota a', 'href') and 'Kerah%3A%20Polo' in pg.get_attribute('#nota a', 'href'))
+    pg.click('.tab[data-o=basket]'); cek('basket: 1 potongan, 4 kerah', pg.locator('#gModel .ck').count() == 1 and pg.locator('#gKerah .ck').count() == 4); pg.click('.tab[data-o=futsal]')
     pg.click('.pilih >> nth=0'); pg.fill('#cQty input[data-u=std]', '20'); pg.fill('#cQty input[data-u=u2]', '4'); pg.fill('#cLengan', '6'); pg.wait_for_timeout(200)
     t = pg.inner_text('#nota'); exp = 24 * 149000 + 4 * 10000 + 6 * 10000 - 24 * 5000
     cek(f'kalkulator total benar ({exp})', ('Rp' + f'{exp:,}'.replace(',', '.')) in t)

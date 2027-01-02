@@ -58,7 +58,7 @@ function bersihkan(d) {
     minOrder: angka(d.minOrder, 1e4), tambahKurang: angka(d.tambahKurang, 1e6), dp: teks(d.dp, 40),
     alur: daftar(d.alur, 8, a => Array.isArray(a) && teks(a[0], 30) && [teks(a[0], 30), teks(a[1], 120)]),
     kontak: { wa: String(k.wa ?? '').replace(/\D/g, '').slice(0, 15), waTampil: teks(k.waTampil, 24), ig: teks(k.ig, 30).replace(/^@/, ''), email: teks(k.email, 60), alamat: teks(k.alamat, 200) },
-    sembunyi: daftar(d.sembunyi, 500, x => /^pp-\d{3,6}-v\d{1,4}$/.test(x) && x),
+    sembunyi: daftar(d.sembunyi, 500, x => /^(pp-\d{3,6}-v\d{1,4}|[mk]-[a-z0-9]{2,12})$/.test(x) && x),
     diperbarui: new Date().toISOString()
   };
 }
@@ -85,7 +85,7 @@ export default {
 
     /* ----- publik ----- */
     if (p === '/api/data' && req.method === 'GET') {
-      const d = await db.data(); delete d.sembunyi;
+      const d = await db.data(); d.tutupPilihan = (d.sembunyi || []).filter(x => /^[mk]-/.test(x)); delete d.sembunyi;
       return json({ data: d, porto: await db.porto() }, 200, PUB(30));
     }
     if (p === '/api/katalog' && req.method === 'GET') {
